@@ -9,8 +9,8 @@ import { useLang } from '@/context/LanguageContext';
 type Filter = 'all' | 'gainers' | 'losers';
 
 export default function Markets() {
-  const { data, loading, lastUpdated, refresh } = useCryptoData();
-  const { t, dir } = useLang();
+  const { data, loading, error, lastUpdated, refresh } = useCryptoData();
+  const { t, dir, lang } = useLang();
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -69,11 +69,11 @@ export default function Markets() {
           <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>
             {t('markets.title')}
           </h2>
-          <p className="text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-            {t('markets.subtitle')}
+          <p role="status" className="text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
+            {error ? t('markets.demo') : t('markets.subtitle')}
             {lastUpdated && (
               <span className="ms-2" style={{ color: 'var(--text-muted)' }}>
-                · {lastUpdated.toLocaleTimeString()}
+                · {t('markets.updated')} {lastUpdated.toLocaleTimeString(lang === 'fa' ? 'fa-IR' : 'en-US')}
               </span>
             )}
           </p>

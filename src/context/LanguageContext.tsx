@@ -38,6 +38,8 @@ const translations: Record<Lang, Record<string, string>> = {
 
     // Markets
     'markets.title': 'Live Markets',
+    'markets.demo': 'Price service unavailable — showing demo prices, not live market data.',
+    'markets.updated': 'Last successful update:',
     'markets.subtitle': 'Real-time prices for top digital assets',
     'markets.coin': 'Asset',
     'markets.price': 'Price',
@@ -126,6 +128,8 @@ const translations: Record<Lang, Record<string, string>> = {
 
     // Markets
     'markets.title': 'بازارهای زنده',
+    'markets.demo': 'سرویس قیمت در دسترس نیست؛ قیمت‌های نمونه نمایش داده می‌شوند، نه دادهٔ زندهٔ بازار.',
+    'markets.updated': 'آخرین دریافت موفق:',
     'markets.subtitle': 'قیمت‌های لحظه‌ای دارایی‌های دیجیتال',
     'markets.coin': 'دارایی',
     'markets.price': 'قیمت',

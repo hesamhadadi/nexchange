@@ -57,7 +57,8 @@ export function useCryptoData() {
     } catch {
       // Use mock data on error
       setData(MOCK_DATA);
-      setLastUpdated(new Date());
+      // Demo prices have no live retrieval timestamp.
+      setLastUpdated(null);
       setError('Using demo data');
     } finally {
       setLoading(false);
